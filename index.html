@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nelson Mandela Community College</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a4b8c;
+            --secondary: #e63946;
+            --accent: #2a9d8f;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #c1121f;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 10px auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Events Section */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .event-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .event-card:hover .event-image img {
+            transform: scale(1.1);
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-date {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .event-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        /* News Section */
+        .news-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-image {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .quick-links {
+            list-style: none;
+        }
+
+        .quick-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .quick-links a {
+            color: var(--dark);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content,
+            .news-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .mobile-menu {
+                display: none;
+            }
+            
+            .mobile-menu.active {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .events-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            section {
+                padding: 2.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap fa-2x"></i>
+                <h1>Nelson Mandela Community College</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="mobile-menu" id="mobileMenu">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#news">News</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="admin.html"><i class="fas fa-cog"></i> Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Empowering Students for a Brighter Future</h2>
+            <p>At Nelson Mandela Community College, we provide quality education and foster an environment of growth, innovation, and community engagement.</p>
+            <a href="#about" class="btn">Learn More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Our College</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>Nelson Mandela Community College is committed to providing accessible, high-quality education that empowers students to achieve their academic and personal goals. We foster a diverse and inclusive learning environment that encourages critical thinking, creativity, and community engagement.</p>
+                    
+                    <h3>Our Vision</h3>
+                    <p>To be a leading educational institution that transforms lives through innovative learning experiences and prepares students to become responsible global citizens and leaders in their chosen fields.</p>
+                    
+                    <h3>Our Values</h3>
+                    <p>Excellence, Integrity, Diversity, Innovation, Community, and Lifelong Learning.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80" alt="College Campus">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" style="background-color: #f0f5ff;">
+        <div class="container">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid" id="eventsContainer">
+                <!-- Events will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news">
+        <div class="container">
+            <h2 class="section-title">Latest News</h2>
+            <div class="news-container">
+                <div class="news-grid" id="newsContainer">
+                    <!-- News will be dynamically loaded here -->
+                </div>
+                
+                <div class="sidebar">
+                    <h3>Quick Links</h3>
+                    <ul class="quick-links">
+                        <li><a href="academic-calendar.html"><i class="fas fa-arrow-right"></i> Academic Calendar</a></li>
+                        <li><a href="student-portal.html"><i class="fas fa-arrow-right"></i> Student Portal</a></li>
+                        <li><a href="faculty-directory.html"><i class="fas fa-arrow-right"></i> Faculty Directory</a></li>
+                        <li><a href="course-catalog.html"><i class="fas fa-arrow-right"></i> Course Catalog</a></li>
+                        <li><a href="career-services.html"><i class="fas fa-arrow-right"></i> Career Services</a></li>
+                        <li><a href="campus-map.html"><i class="fas fa-arrow-right"></i> Campus Map</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: #f0f5ff;">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Address</h3>
+                            <p>123 Education Street, Knowledge City, KC 12345</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>(123) 456-7890</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@nelsonmandelacc.edu</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>Office Hours</h3>
+                            <p>Monday - Friday: 8:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Nelson Mandela CC</h3>
+                    <p>Providing quality education and fostering an environment of growth, innovation, and community engagement since 1995.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#news">News</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Academic Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Undergraduate Studies</a></li>
+                        <li><a href="#">Graduate Programs</a></li>
+                        <li><a href="#">Continuing Education</a></li>
+                        <li><a href="#">Online Learning</a></li>
+                        <li><a href="#">Certificate Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Education Street, Knowledge City</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@nelsonmandelacc.edu</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Nelson Mandela Community College. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Load and render dynamic content from localStorage
+        function loadEvents() {
+            const events = JSON.parse(localStorage.getItem('events') || '[]');
+            const container = document.getElementById('eventsContainer');
+            
+            // Default events if none exist
+            const defaultEvents = [
+                {
+                    title: 'Annual Science Fair',
+                    date: '2023-06-15',
+                    description: 'Join us for our annual science fair showcasing innovative projects from our talented students. Open to the public.',
+                    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80',
+                    status: 'Published'
+                },
+                {
+                    title: 'Graduation Ceremony',
+                    date: '2023-07-05',
+                    description: 'Celebrate the achievements of our graduating class of 2023. Ceremony begins at 2:00 PM in the main auditorium.',
+                    image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80',
+                    status: 'Published'
+                },
+                {
+                    title: 'Parent-Teacher Conference',
+                    date: '2023-07-12',
+                    description: 'Meet with teachers to discuss student progress and development. Appointments can be scheduled online.',
+                    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80',
+                    status: 'Published'
+                }
+            ];
+            
+            const eventsToShow = events.length > 0 ? events.filter(e => e.status === 'Published') : defaultEvents;
+            
+            container.innerHTML = '';
+            
+            if (eventsToShow.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; grid-column: 1/-1;">No upcoming events at this time.</p>';
+                return;
+            }
+            
+            eventsToShow.forEach(event => {
+                const eventCard = document.createElement('div');
+                eventCard.className = 'event-card';
+                
+                const defaultImage = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+                const imageUrl = event.image || defaultImage;
+                
+                // Format date
+                const eventDate = new Date(event.date);
+                const formattedDate = eventDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                
+                eventCard.innerHTML = `
+                    <div class="event-image">
+                        <img src="${imageUrl}" alt="${event.title}" onerror="this.src='${defaultImage}'">
+                    </div>
+                    <div class="event-content">
+                        <span class="event-date">${formattedDate}</span>
+                        <h3>${event.title}</h3>
+                        <p>${event.description || ''}</p>
+                        ${event.location ? `<p><i class="fas fa-map-marker-alt"></i> ${event.location}</p>` : ''}
+                        ${event.time ? `<p><i class="fas fa-clock"></i> ${event.time}</p>` : ''}
+                    </div>
+                `;
+                
+                container.appendChild(eventCard);
+            });
+        }
+        
+        function loadNews() {
+            const news = JSON.parse(localStorage.getItem('news') || '[]');
+            const container = document.getElementById('newsContainer');
+            
+            // Default news if none exist
+            const defaultNews = [
+                {
+                    title: 'New Library Opening This Fall',
+                    date: '2023-05-15',
+                    author: 'Admin',
+                    content: 'We\'re excited to announce the opening of our new state-of-the-art library facility this fall, featuring expanded study spaces and digital resources.',
+                    image: 'https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80',
+                    status: 'Published'
+                },
+                {
+                    title: 'New Scholarship Program Announced',
+                    date: '2023-04-28',
+                    author: 'Admin',
+                    content: 'The college has launched a new scholarship program to support students from underrepresented communities in STEM fields.',
+                    image: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80',
+                    status: 'Published'
+                }
+            ];
+            
+            const newsToShow = news.length > 0 ? news.filter(n => n.status === 'Published') : defaultNews;
+            
+            container.innerHTML = '';
+            
+            if (newsToShow.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; grid-column: 1/-1;">No news articles available at this time.</p>';
+                return;
+            }
+            
+            newsToShow.forEach(item => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card';
+                
+                const defaultImage = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+                const imageUrl = item.image || defaultImage;
+                
+                // Format date
+                const newsDate = new Date(item.date);
+                const formattedDate = newsDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                
+                newsCard.innerHTML = `
+                    <div class="news-image">
+                        <img src="${imageUrl}" alt="${item.title}" onerror="this.src='${defaultImage}'">
+                    </div>
+                    <div class="news-content">
+                        <h3>${item.title}</h3>
+                        <div class="news-meta">
+                            <span><i class="far fa-calendar"></i> ${formattedDate}</span>
+                            <span><i class="far fa-user"></i> ${item.author || 'Admin'}</span>
+                        </div>
+                        <p>${item.content || ''}</p>
+                    </div>
+                `;
+                
+                container.appendChild(newsCard);
+            });
+        }
+        
+        let currentContentVersion = parseInt(localStorage.getItem('siteContentVersion') || '0', 10);
+
+        function loadSettings() {
+            const settings = JSON.parse(localStorage.getItem('settings') || '{}');
+            
+            if (settings.siteName) {
+                document.querySelector('.logo h1').textContent = settings.siteName;
+                document.title = settings.siteName;
+            }
+            
+            if (settings.siteEmail) {
+                const emailElements = document.querySelectorAll('a[href*="mailto"], p, li');
+                emailElements.forEach(el => {
+                    if (el.textContent.includes('info@nelsonmandelacc.edu')) {
+                        el.textContent = el.textContent.replace('info@nelsonmandelacc.edu', settings.siteEmail);
+                        if (el.tagName === 'A') {
+                            el.href = `mailto:${settings.siteEmail}`;
+                        }
+                    }
+                });
+            }
+            
+            if (settings.sitePhone) {
+                const phoneElements = document.querySelectorAll('p, li');
+                phoneElements.forEach(el => {
+                    if (el.textContent.includes('(123) 456-7890')) {
+                        el.textContent = el.textContent.replace('(123) 456-7890', settings.sitePhone);
+                    }
+                });
+            }
+            
+            if (settings.siteAddress) {
+                const addressElements = document.querySelectorAll('p, li');
+                addressElements.forEach(el => {
+                    if (el.textContent.includes('123 Education Street')) {
+                        el.textContent = settings.siteAddress;
+                    }
+                });
+            }
+        }
+
+        // Listen for content changes coming from admin.html and prompt to reload
+        window.addEventListener('storage', function(event) {
+            if (event.key === 'siteContentVersion') {
+                const newVersion = parseInt(event.newValue || '0', 10);
+                if (newVersion > currentContentVersion) {
+                    currentContentVersion = newVersion;
+                    if (confirm('The website content has been updated in the admin panel. Reload this page to see the latest changes?')) {
+                        window.location.reload();
+                    }
+                }
+            }
+        });
+
+        function loadPageContent() {
+            // Load Hero Content
+            const heroContent = JSON.parse(localStorage.getItem('heroContent') || '{}');
+            if (heroContent.title) {
+                const heroTitle = document.querySelector('.hero h2');
+                if (heroTitle) heroTitle.textContent = heroContent.title;
+            }
+            if (heroContent.subtitle) {
+                const heroSubtitle = document.querySelector('.hero p');
+                if (heroSubtitle) heroSubtitle.textContent = heroContent.subtitle;
+            }
+            if (heroContent.image) {
+                const heroSection = document.querySelector('.hero');
+                if (heroSection) {
+                    heroSection.style.background = `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('${heroContent.image}')`;
+                    heroSection.style.backgroundSize = 'cover';
+                    heroSection.style.backgroundPosition = 'center';
+                }
+            }
+
+            // Load About Content
+            const aboutContent = JSON.parse(localStorage.getItem('aboutContent') || '{}');
+            if (aboutContent.mission) {
+                const missionElements = document.querySelectorAll('#about .about-text p');
+                if (missionElements[0]) missionElements[0].textContent = aboutContent.mission;
+            }
+            if (aboutContent.vision) {
+                const visionElements = document.querySelectorAll('#about .about-text p');
+                if (visionElements[1]) visionElements[1].textContent = aboutContent.vision;
+            }
+            if (aboutContent.values) {
+                const valuesElements = document.querySelectorAll('#about .about-text p');
+                if (valuesElements[2]) valuesElements[2].textContent = aboutContent.values;
+            }
+            if (aboutContent.image) {
+                const aboutImage = document.querySelector('#about .about-image img');
+                if (aboutImage) aboutImage.src = aboutContent.image;
+            }
+
+            // Load Footer Content
+            const footerContent = JSON.parse(localStorage.getItem('footerContent') || '{}');
+            if (footerContent.description) {
+                const footerDesc = document.querySelector('.footer-col p');
+                if (footerDesc) footerDesc.textContent = footerContent.description;
+            }
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu after clicking a link
+                    document.getElementById('mobileMenu').classList.remove('active');
+                }
+            });
+        });
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Add active class to navigation links based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Load dynamic content on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadEvents();
+            loadNews();
+            loadSettings();
+            loadPageContent();
+        });
+        
+        // Removed automatic refresh-on-focus; updates now use a reload prompt via the storage event
+    </script>
+</body>
+</html>

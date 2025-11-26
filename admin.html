@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Panel - Nelson Mandela Community College</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="icon" id="faviconLink" href="https://via.placeholder.com/32x32.png?text=NM">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a4b8c;
+            --secondary: #e63946;
+            --accent: #2a9d8f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --sidebar-width: 250px;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f5f5;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            transition: all 0.3s;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.2rem;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            object-fit: cover;
+            display: none;
+            background-color: white;
+            padding: 4px;
+        }
+
+        .sidebar-menu {
+            padding: 1rem 0;
+        }
+
+        .sidebar-menu ul {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 1.5rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .header h1 {
+            color: var(--primary);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Content Management Styles */
+        .content-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section-header h2 {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #c1121f;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: #0d3a70;
+        }
+
+        .btn-success {
+            background-color: var(--accent);
+        }
+
+        .btn-success:hover {
+            background-color: #21867a;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-btn {
+            padding: 0.3rem 0.6rem;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .edit-btn {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        /* Hide inactive sections */
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active-section {
+            display: block;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar-header h2, .sidebar-menu span {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+            
+            .sidebar-menu a {
+                justify-content: center;
+                padding: 0.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .content-section {
+                padding: 1rem;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="" alt="School logo" id="schoolLogo" class="logo-img">
+            <i class="fas fa-cogs fa-2x"></i>
+            <h2>Control Panel</h2>
+        </div>
+        <div class="sidebar-menu">
+            <ul>
+                <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                <li><a href="#" data-section="events"><i class="fas fa-calendar-alt"></i> <span>Events</span></a></li>
+                <li><a href="#" data-section="news"><i class="fas fa-newspaper"></i> <span>News</span></a></li>
+                <li><a href="#" data-section="pages"><i class="fas fa-file-alt"></i> <span>Pages</span></a></li>
+                <li><a href="#" data-section="media"><i class="fas fa-images"></i> <span>Media</span></a></li>
+                <li><a href="#" data-section="users"><i class="fas fa-users"></i> <span>Users</span></a></li>
+                <li><a href="#" data-section="settings"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                <li><a href="index.html" target="_blank"><i class="fas fa-external-link-alt"></i> <span>View Website</span></a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h1>Dashboard</h1>
+            <div class="user-info">
+                <div class="user-avatar">AD</div>
+                <span>Admin User</span>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="content-section active-section">
+            <div style="background-color: #e8f4fd; border-left: 4px solid var(--primary); padding: 1rem; margin-bottom: 1.5rem; border-radius: 5px;">
+                <p style="margin: 0; color: var(--dark); font-size: 0.95rem;">
+                    <i class="fas fa-info-circle" style="color: var(--primary); margin-right: 0.5rem;"></i>
+                    <strong>Changes are live!</strong> All updates you make here will automatically appear on your website. 
+                    <a href="index.html" target="_blank" style="color: var(--primary); text-decoration: underline;">View Website</a>
+                </p>
+            </div>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: var(--primary);">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>0</h3>
+                        <p>Upcoming Events</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: var(--secondary);">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>0</h3>
+                        <p>News Articles</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: var(--accent);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>0</h3>
+                        <p>Website Visitors (demo)</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #6f42c1;">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>0</h3>
+                        <p>New Messages (demo)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>Recent Activity</h2>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Activity</th>
+                            <th>User</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2023-06-10</td>
+                            <td>Added new event: Science Fair</td>
+                            <td>Admin</td>
+                            <td><span style="color: var(--accent);">Published</span></td>
+                        </tr>
+                        <tr>
+                            <td>2023-06-08</td>
+                            <td>Updated homepage content</td>
+                            <td>Admin</td>
+                            <td><span style="color: var(--accent);">Published</span></td>
+                        </tr>
+                        <tr>
+                            <td>2023-06-05</td>
+                            <td>Added news article: New Library Opening</td>
+                            <td>Editor</td>
+                            <td><span style="color: var(--accent);">Published</span></td>
+                        </tr>
+                        <tr>
+                            <td>2023-06-01</td>
+                            <td>Uploaded new gallery images</td>
+                            <td>Admin</td>
+                            <td><span style="color: var(--accent);">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Events Section -->
+        <div id="events" class="content-section">
+            <div style="background-color: #e8f4fd; border-left: 4px solid var(--primary); padding: 1rem; margin-bottom: 1.5rem; border-radius: 5px;">
+                <p style="margin: 0; color: var(--dark); font-size: 0.9rem;">
+                    <i class="fas fa-info-circle" style="color: var(--primary); margin-right: 0.5rem;"></i>
+                    Add, edit, or delete events. Changes will be immediately reflected on the website's Events section.
+                </p>
+            </div>
+            <div class="section-header">
+                <h2>Events Management</h2>
+                <button class="btn" id="addEventBtn">Add New Event</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Annual Science Fair</td>
+                            <td>2023-06-15</td>
+                            <td><span style="color: var(--accent);">Published</span></td>
+                            <td class="actions">
+                                <button class="action-btn edit-btn">Edit</button>
+                                <button class="action-btn delete-btn">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Graduation Ceremony</td>
+                            <td>2023-07-05</td>
+                            <td><span style="color: var(--accent);">Published</span></td>
+                            <td class="actions">
+                                <button class="action-btn edit-btn">Edit</button>
+                                <button class="action-btn delete-btn">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Parent-Teacher Conference</td>
+                            <td>2023-07-12</td>
+                            <td><span style="color: #ffc107;">Draft</span></td>
+                            <td class="actions">
+                                <button class="action-btn edit-btn">Edit</button>
+                                <button class="action-btn delete-btn">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- News Section -->
+        <div id="news" class="content-section">
+            <div style="background-color: #e8f4fd; border-left: 4px solid var(--primary); padding: 1rem; margin-bottom: 1.5rem; border-radius: 5px;">
+                <p style="margin: 0; color: var(--dark); font-size: 0.9rem;">
+                    <i class="fas fa-info-circle" style="color: var(--primary); margin-right: 0.5rem;"></i>
+                    Manage news articles. All changes appear instantly on the website's News section.
+                </p>
+            </div>
+            <div class="section-header">
+                <h2>News Management</h2>
+                <button class="btn" id="addNewsBtn">Add News Article</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Date</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>New Library Opening This Fall</td>
+                            <td>2023-05-15</td>
+                            <td>Admin</td>
+                            <td><span style="color: var(--accent);">Published</span></td>
+                            <td class="actions">
+                                <button class="action-btn edit-btn">Edit</button>
+                                <button class="action-btn delete-btn">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>New Scholarship Program Announced</td>
+                            <td>2023-04-28</td>
+                            <td>Admin</td>
+                            <td><span style="color: var(--accent);">Published</span></td>
+                            <td class="actions">
+                                <button class="action-btn edit-btn">Edit</button>
+                                <button class="action-btn delete-btn">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pages Section -->
+        <div id="pages" class="content-section">
+            <div style="background-color: #e8f4fd; border-left: 4px solid var(--primary); padding: 1rem; margin-bottom: 1.5rem; border-radius: 5px;">
+                <p style="margin: 0; color: var(--dark); font-size: 0.9rem;">
+                    <i class="fas fa-info-circle" style="color: var(--primary); margin-right: 0.5rem;"></i>
+                    Edit website content including Hero, About, and Footer sections. Changes are applied immediately to the live site.
+                </p>
+            </div>
+            <div class="section-header">
+                <h2>Page Content Management</h2>
+            </div>
+            
+            <!-- Hero Section Editor -->
+            <div style="background-color: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Hero Section</h3>
+                <form id="heroForm">
+                    <div class="form-group">
+                        <label for="heroTitle">Hero Title</label>
+                        <input type="text" id="heroTitle" class="form-control" value="Empowering Students for a Brighter Future">
+                    </div>
+                    <div class="form-group">
+                        <label for="heroSubtitle">Hero Subtitle</label>
+                        <textarea id="heroSubtitle" class="form-control" rows="3">At Nelson Mandela Community College, we provide quality education and foster an environment of growth, innovation, and community engagement.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="heroImage">Hero Background Image URL</label>
+                        <input type="text" id="heroImage" class="form-control" placeholder="Enter image URL">
+                    </div>
+                    <button type="submit" class="btn btn-success">Save Hero Section</button>
+                </form>
+            </div>
+            
+            <!-- About Section Editor -->
+            <div style="background-color: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">About Section</h3>
+                <form id="aboutForm">
+                    <div class="form-group">
+                        <label for="aboutMission">Mission Statement</label>
+                        <textarea id="aboutMission" class="form-control" rows="3">Nelson Mandela Community College is committed to providing accessible, high-quality education that empowers students to achieve their academic and personal goals. We foster a diverse and inclusive learning environment that encourages critical thinking, creativity, and community engagement.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="aboutVision">Vision Statement</label>
+                        <textarea id="aboutVision" class="form-control" rows="3">To be a leading educational institution that transforms lives through innovative learning experiences and prepares students to become responsible global citizens and leaders in their chosen fields.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="aboutValues">Core Values</label>
+                        <input type="text" id="aboutValues" class="form-control" value="Excellence, Integrity, Diversity, Innovation, Community, and Lifelong Learning.">
+                    </div>
+                    <div class="form-group">
+                        <label for="aboutImage">About Section Image URL</label>
+                        <input type="text" id="aboutImage" class="form-control" placeholder="Enter image URL">
+                    </div>
+                    <button type="submit" class="btn btn-success">Save About Section</button>
+                </form>
+            </div>
+            
+            <!-- Footer Section Editor -->
+            <div style="background-color: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Footer Content</h3>
+                <form id="footerForm">
+                    <div class="form-group">
+                        <label for="footerDescription">Footer Description</label>
+                        <textarea id="footerDescription" class="form-control" rows="2">Providing quality education and fostering an environment of growth, innovation, and community engagement since 1995.</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Save Footer Content</button>
+                </form>
+            </div>
+
+            <!-- Quick Links Pages Editor -->
+            <div style="background-color: white; padding: 1.5rem; border-radius: 10px; margin-top: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Quick Links Pages</h3>
+                <p style="margin-bottom: 1rem; color:#555; font-size:0.9rem;">
+                    Edit the content shown on the separate pages opened from the Quick Links section on the website.
+                </p>
+                <form id="quickLinksForm">
+                    <div class="form-group">
+                        <label for="qlAcademicCalendar">Academic Calendar Page Content</label>
+                        <textarea id="qlAcademicCalendar" class="form-control" rows="3">Details about the academic calendar will appear here.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="qlStudentPortal">Student Portal Page Content</label>
+                        <textarea id="qlStudentPortal" class="form-control" rows="3">Information and links for the student portal.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="qlFacultyDirectory">Faculty Directory Page Content</label>
+                        <textarea id="qlFacultyDirectory" class="form-control" rows="3">Faculty directory information and contacts.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="qlCourseCatalog">Course Catalog Page Content</label>
+                        <textarea id="qlCourseCatalog" class="form-control" rows="3">Overview of courses and programs offered.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="qlCareerServices">Career Services Page Content</label>
+                        <textarea id="qlCareerServices" class="form-control" rows="3">Resources and support from career services.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="qlCampusMap">Campus Map Page Content</label>
+                        <textarea id="qlCampusMap" class="form-control" rows="3">Campus map and directions information.</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Save Quick Links Pages</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Media Section -->
+        <div id="media" class="content-section">
+            <div class="section-header">
+                <h2>Media Library</h2>
+                <button class="btn" id="uploadMediaBtn">Upload Media</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Preview</th>
+                            <th>File Name</th>
+                            <th>Upload Date</th>
+                            <th>Size</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mediaTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #666;">No media files uploaded yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Users Section -->
+        <div id="users" class="content-section">
+            <div class="section-header">
+                <h2>User Management</h2>
+                <button class="btn" id="addUserBtn">Add New User</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>admin</td>
+                            <td>admin@nelsonmandelacc.edu</td>
+                            <td>Administrator</td>
+                            <td><span style="color: var(--accent);">Active</span></td>
+                            <td class="actions">
+                                <button class="action-btn edit-btn">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>editor</td>
+                            <td>editor@nelsonmandelacc.edu</td>
+                            <td>Editor</td>
+                            <td><span style="color: var(--accent);">Active</span></td>
+                            <td class="actions">
+                                <button class="action-btn edit-btn">Edit</button>
+                                <button class="action-btn delete-btn">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="content-section">
+            <div class="section-header">
+                <h2>Website Settings</h2>
+            </div>
+            <form id="settingsForm">
+                <div class="form-group">
+                    <label for="siteName">Site Name</label>
+                    <input type="text" id="siteName" class="form-control" value="Nelson Mandela Community College">
+                </div>
+                <div class="form-group">
+                    <label for="siteEmail">Contact Email</label>
+                    <input type="email" id="siteEmail" class="form-control" value="info@nelsonmandelacc.edu">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sitePhone">Phone Number</label>
+                        <input type="tel" id="sitePhone" class="form-control" value="(123) 456-7890">
+                    </div>
+                    <div class="form-group">
+                        <label for="siteAddress">Address</label>
+                        <input type="text" id="siteAddress" class="form-control" value="123 Education Street, Knowledge City, KC 12345">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="siteDescription">Site Description</label>
+                    <textarea id="siteDescription" class="form-control">Providing quality education and fostering an environment of growth, innovation, and community engagement.</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="logoUrl">School Logo URL</label>
+                    <input type="url" id="logoUrl" class="form-control" placeholder="https://example.com/logo.png">
+                    <small style="color: #666; font-size: 0.85rem;">Provide a direct link to an image (PNG, JPG, SVG).</small>
+                </div>
+                <div class="form-group">
+                    <label for="faviconUrl">Tab Icon (Favicon) URL</label>
+                    <input type="url" id="faviconUrl" class="form-control" placeholder="https://example.com/favicon.png">
+                    <small style="color: #666; font-size: 0.85rem;">Use a 32x32 PNG/ICO link for the browser tab icon.</small>
+                </div>
+                <div class="form-group">
+                    <label for="socialFacebook">Facebook URL</label>
+                    <input type="url" id="socialFacebook" class="form-control" placeholder="https://facebook.com/yourpage">
+                </div>
+                <div class="form-group">
+                    <label for="socialTwitter">Twitter URL</label>
+                    <input type="url" id="socialTwitter" class="form-control" placeholder="https://twitter.com/yourpage">
+                </div>
+                <div class="form-group">
+                    <label for="socialInstagram">Instagram URL</label>
+                    <input type="url" id="socialInstagram" class="form-control" placeholder="https://instagram.com/yourpage">
+                </div>
+                <button type="submit" class="btn btn-success">Save Settings</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div class="modal" id="eventModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Event</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="eventForm">
+                <div class="form-group">
+                    <label for="eventTitle">Event Title</label>
+                    <input type="text" id="eventTitle" class="form-control" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Event Date</label>
+                        <input type="date" id="eventDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Event Time</label>
+                        <input type="time" id="eventTime" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Location</label>
+                    <input type="text" id="eventLocation" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" class="form-control" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="eventImage">Image URL or Upload</label>
+                    <input type="text" id="eventImage" class="form-control" placeholder="Enter image URL">
+                    <input type="file" id="eventImageFile" accept="image/*" class="form-control" style="margin-top: 10px;">
+                    <small style="color: #666; font-size: 0.85rem;">You can either enter an image URL above or upload a file below</small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary">Cancel</button>
+                    <button type="submit" class="btn btn-success">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add News Modal -->
+    <div class="modal" id="newsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add News Article</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="newsForm">
+                <div class="form-group">
+                    <label for="newsTitle">Article Title</label>
+                    <input type="text" id="newsTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="newsDate">Publish Date</label>
+                    <input type="date" id="newsDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="newsAuthor">Author</label>
+                    <input type="text" id="newsAuthor" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="newsContent">Content</label>
+                    <textarea id="newsContent" class="form-control" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="newsImage">Image URL or Upload</label>
+                    <input type="text" id="newsImage" class="form-control" placeholder="Enter image URL">
+                    <input type="file" id="newsImageFile" accept="image/*" class="form-control" style="margin-top: 10px;">
+                    <small style="color: #666; font-size: 0.85rem;">You can either enter an image URL above or upload a file below</small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary">Cancel</button>
+                    <button type="submit" class="btn btn-success">Publish Article</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Upload Media Modal -->
+    <div class="modal" id="mediaModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Media</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="mediaForm">
+                <div class="form-group">
+                    <label for="mediaFile">Select File</label>
+                    <input type="file" id="mediaFile" class="form-control" accept="image/*,video/*" required>
+                </div>
+                <div class="form-group">
+                    <label for="mediaTitle">File Title (Optional)</label>
+                    <input type="text" id="mediaTitle" class="form-control" placeholder="Enter a title for this file">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary">Cancel</button>
+                    <button type="submit" class="btn btn-success">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New User</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="userForm">
+                <div class="form-group">
+                    <label for="userName">Username</label>
+                    <input type="text" id="userName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Email</label>
+                    <input type="email" id="userEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRole">Role</label>
+                    <select id="userRole" class="form-control" required>
+                        <option value="Administrator">Administrator</option>
+                        <option value="Editor">Editor</option>
+                        <option value="Author">Author</option>
+                        <option value="Viewer">Viewer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="userPassword">Password</label>
+                    <input type="password" id="userPassword" class="form-control" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary">Cancel</button>
+                    <button type="submit" class="btn btn-success">Add User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage Management
+        class DataManager {
+            constructor() {
+                this.initializeData();
+            }
+
+            initializeData() {
+                // One-time reset of demo data so the dashboard starts from zero
+                const dataVersion = localStorage.getItem('dataVersion');
+                if (!dataVersion || dataVersion === 'demo') {
+                    localStorage.setItem('events', JSON.stringify([]));
+                    localStorage.setItem('news', JSON.stringify([]));
+                    localStorage.setItem('dataVersion', 'empty');
+                }
+
+                if (!localStorage.getItem('events')) {
+                    localStorage.setItem('events', JSON.stringify([]));
+                }
+
+                if (!localStorage.getItem('news')) {
+                    localStorage.setItem('news', JSON.stringify([]));
+                }
+            }
+
+            getEvents() {
+                return JSON.parse(localStorage.getItem('events') || '[]');
+            }
+
+            getNews() {
+                return JSON.parse(localStorage.getItem('news') || '[]');
+            }
+
+            saveEvents(events) {
+                localStorage.setItem('events', JSON.stringify(events));
+            }
+
+            saveNews(news) {
+                localStorage.setItem('news', JSON.stringify(news));
+            }
+
+            addEvent(event) {
+                const events = this.getEvents();
+                event.id = Date.now();
+                events.push(event);
+                this.saveEvents(events);
+                return event;
+            }
+
+            updateEvent(id, updatedEvent) {
+                const events = this.getEvents();
+                const index = events.findIndex(e => e.id === id);
+                if (index !== -1) {
+                    events[index] = { ...events[index], ...updatedEvent };
+                    this.saveEvents(events);
+                    return events[index];
+                }
+                return null;
+            }
+
+            deleteEvent(id) {
+                const events = this.getEvents();
+                const filtered = events.filter(e => e.id !== id);
+                this.saveEvents(filtered);
+            }
+
+            addNews(newsItem) {
+                const news = this.getNews();
+                newsItem.id = Date.now();
+                news.push(newsItem);
+                this.saveNews(news);
+                return newsItem;
+            }
+
+            updateNews(id, updatedNews) {
+                const news = this.getNews();
+                const index = news.findIndex(n => n.id === id);
+                if (index !== -1) {
+                    news[index] = { ...news[index], ...updatedNews };
+                    this.saveNews(news);
+                    return news[index];
+                }
+                return null;
+            }
+
+            deleteNews(id) {
+                const news = this.getNews();
+                const filtered = news.filter(n => n.id !== id);
+                this.saveNews(filtered);
+            }
+        }
+
+        const dataManager = new DataManager();
+        let currentEditId = null;
+        let currentEditType = null;
+        const DEFAULT_LOGO = 'https://via.placeholder.com/60x60.png?text=NM';
+        const DEFAULT_FAVICON = 'https://via.placeholder.com/32x32.png?text=NM';
+
+        // Simple version flag so the public site can prompt for reload
+        function bumpContentVersion() {
+            const current = parseInt(localStorage.getItem('siteContentVersion') || '0', 10);
+            localStorage.setItem('siteContentVersion', String(current + 1));
+        }
+
+        function applyBranding(settings = {}) {
+            const logoImg = document.getElementById('schoolLogo');
+            const faviconLink = document.getElementById('faviconLink');
+            const logoSource = (settings.logo || '').trim();
+            const faviconSource = (settings.favicon || '').trim();
+
+            if (logoImg) {
+                if (logoSource) {
+                    logoImg.src = logoSource;
+                    logoImg.style.display = 'block';
+                } else {
+                    logoImg.src = DEFAULT_LOGO;
+                    logoImg.style.display = 'block';
+                }
+            }
+
+            if (faviconLink) {
+                faviconLink.href = faviconSource || DEFAULT_FAVICON;
+            }
+        }
+
+        // Render Functions
+        function renderEvents() {
+            const events = dataManager.getEvents();
+            const tbody = document.querySelector('#events tbody');
+            tbody.innerHTML = '';
+
+            events.forEach(event => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${event.title}</td>
+                    <td>${event.date}</td>
+                    <td><span style="color: ${event.status === 'Published' ? 'var(--accent)' : '#ffc107'};">${event.status}</span></td>
+                    <td class="actions">
+                        <button class="action-btn edit-btn" onclick="editEvent(${event.id})">Edit</button>
+                        <button class="action-btn delete-btn" onclick="deleteEvent(${event.id})">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            updateDashboardStats();
+        }
+
+        function renderNews() {
+            const news = dataManager.getNews();
+            const tbody = document.querySelector('#news tbody');
+            tbody.innerHTML = '';
+
+            news.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.title}</td>
+                    <td>${item.date}</td>
+                    <td>${item.author}</td>
+                    <td><span style="color: ${item.status === 'Published' ? 'var(--accent)' : '#ffc107'};">${item.status}</span></td>
+                    <td class="actions">
+                        <button class="action-btn edit-btn" onclick="editNews(${item.id})">Edit</button>
+                        <button class="action-btn delete-btn" onclick="deleteNews(${item.id})">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            updateDashboardStats();
+        }
+
+        function updateDashboardStats() {
+            const events = dataManager.getEvents();
+            const news = dataManager.getNews();
+            
+            document.querySelector('.stat-card:nth-child(1) h3').textContent = events.length;
+            document.querySelector('.stat-card:nth-child(2) h3').textContent = news.length;
+        }
+
+        // Event Functions
+        window.editEvent = function(id) {
+            const events = dataManager.getEvents();
+            const event = events.find(e => e.id === id);
+            if (!event) return;
+
+            currentEditId = id;
+            currentEditType = 'event';
+
+            document.getElementById('eventTitle').value = event.title;
+            document.getElementById('eventDate').value = event.date;
+            document.getElementById('eventTime').value = event.time || '';
+            document.getElementById('eventLocation').value = event.location || '';
+            document.getElementById('eventDescription').value = event.description || '';
+            document.getElementById('eventImage').value = event.image || '';
+            document.getElementById('eventImageFile').value = ''; // Clear file input
+
+            document.querySelector('#eventModal h2').textContent = 'Edit Event';
+            document.querySelector('#eventForm .btn-success').textContent = 'Update Event';
+            eventModal.style.display = 'flex';
+        };
+
+        window.deleteEvent = function(id) {
+            if (confirm('Are you sure you want to delete this event?')) {
+                dataManager.deleteEvent(id);
+                renderEvents();
+                showNotification('Event deleted successfully!');
+            }
+        };
+
+        // News Functions
+        window.editNews = function(id) {
+            const news = dataManager.getNews();
+            const item = news.find(n => n.id === id);
+            if (!item) return;
+
+            currentEditId = id;
+            currentEditType = 'news';
+
+            document.getElementById('newsTitle').value = item.title;
+            document.getElementById('newsDate').value = item.date;
+            document.getElementById('newsAuthor').value = item.author;
+            document.getElementById('newsContent').value = item.content || '';
+            document.getElementById('newsImage').value = item.image || '';
+            document.getElementById('newsImageFile').value = ''; // Clear file input
+
+            document.querySelector('#newsModal h2').textContent = 'Edit News Article';
+            document.querySelector('#newsForm .btn-success').textContent = 'Update Article';
+            newsModal.style.display = 'flex';
+        };
+
+        window.deleteNews = function(id) {
+            if (confirm('Are you sure you want to delete this news article?')) {
+                dataManager.deleteNews(id);
+                renderNews();
+                showNotification('News article deleted successfully!');
+            }
+        };
+
+        // Notification Function
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: var(--accent);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 5px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(400px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(400px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Navigation between sections
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('target') === '_blank') {
+                    return;
+                }
+                
+                e.preventDefault();
+                const sectionId = this.getAttribute('data-section');
+                if (!sectionId) return;
+                
+                document.querySelectorAll('.sidebar-menu a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                this.classList.add('active');
+                
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active-section');
+                });
+                
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.classList.add('active-section');
+                    
+                    const spanText = this.querySelector('span');
+                    if (spanText) {
+                        document.querySelector('.header h1').textContent = spanText.textContent;
+                    }
+                }
+            });
+        });
+
+        // Modal functionality
+        const eventModal = document.getElementById('eventModal');
+        const newsModal = document.getElementById('newsModal');
+        const mediaModal = document.getElementById('mediaModal');
+        const userModal = document.getElementById('userModal');
+        const addEventBtn = document.getElementById('addEventBtn');
+        const addNewsBtn = document.getElementById('addNewsBtn');
+        const uploadMediaBtn = document.getElementById('uploadMediaBtn');
+        const addUserBtn = document.getElementById('addUserBtn');
+        const closeBtns = document.querySelectorAll('.close-btn');
+
+        // Open event modal (for adding)
+        addEventBtn.addEventListener('click', function() {
+            currentEditId = null;
+            currentEditType = null;
+            document.getElementById('eventForm').reset();
+            document.querySelector('#eventModal h2').textContent = 'Add New Event';
+            document.querySelector('#eventForm .btn-success').textContent = 'Save Event';
+            eventModal.style.display = 'flex';
+        });
+
+        // Open news modal (for adding)
+        addNewsBtn.addEventListener('click', function() {
+            currentEditId = null;
+            currentEditType = null;
+            document.getElementById('newsForm').reset();
+            document.querySelector('#newsModal h2').textContent = 'Add News Article';
+            document.querySelector('#newsForm .btn-success').textContent = 'Publish Article';
+            newsModal.style.display = 'flex';
+        });
+
+        // Open media modal
+        uploadMediaBtn.addEventListener('click', function() {
+            document.getElementById('mediaForm').reset();
+            mediaModal.style.display = 'flex';
+        });
+
+        // Open user modal
+        addUserBtn.addEventListener('click', function() {
+            document.getElementById('userForm').reset();
+            document.querySelector('#userModal h2').textContent = 'Add New User';
+            document.querySelector('#userForm .btn-success').textContent = 'Add User';
+            userModal.style.display = 'flex';
+        });
+
+        // Close modals
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                eventModal.style.display = 'none';
+                newsModal.style.display = 'none';
+                mediaModal.style.display = 'none';
+                userModal.style.display = 'none';
+                currentEditId = null;
+                currentEditType = null;
+            });
+        });
+
+        // Cancel buttons
+        document.querySelectorAll('.modal-footer .btn-primary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                eventModal.style.display = 'none';
+                newsModal.style.display = 'none';
+                mediaModal.style.display = 'none';
+                userModal.style.display = 'none';
+                currentEditId = null;
+                currentEditType = null;
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === eventModal) {
+                eventModal.style.display = 'none';
+                currentEditId = null;
+                currentEditType = null;
+            }
+            if (e.target === newsModal) {
+                newsModal.style.display = 'none';
+                currentEditId = null;
+                currentEditType = null;
+            }
+            if (e.target === mediaModal) {
+                mediaModal.style.display = 'none';
+            }
+            if (e.target === userModal) {
+                userModal.style.display = 'none';
+            }
+        });
+
+        // Image file to Base64 converter
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Form submissions
+        document.getElementById('eventForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            let imageUrl = document.getElementById('eventImage').value;
+            const imageFile = document.getElementById('eventImageFile').files[0];
+
+            // If a file is uploaded, convert it to base64
+            if (imageFile) {
+                try {
+                    imageUrl = await fileToBase64(imageFile);
+                } catch (error) {
+                    showNotification('Error processing image file');
+                    return;
+                }
+            }
+
+            const eventData = {
+                title: document.getElementById('eventTitle').value,
+                date: document.getElementById('eventDate').value,
+                time: document.getElementById('eventTime').value,
+                location: document.getElementById('eventLocation').value,
+                description: document.getElementById('eventDescription').value,
+                image: imageUrl,
+                status: 'Published'
+            };
+
+            if (currentEditId) {
+                dataManager.updateEvent(currentEditId, eventData);
+                showNotification('Event updated successfully!');
+            } else {
+                dataManager.addEvent(eventData);
+                showNotification('Event added successfully!');
+            }
+
+            renderEvents();
+            bumpContentVersion();
+            eventModal.style.display = 'none';
+            this.reset();
+            currentEditId = null;
+            currentEditType = null;
+        });
+
+        document.getElementById('newsForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            let imageUrl = document.getElementById('newsImage').value;
+            const imageFile = document.getElementById('newsImageFile').files[0];
+
+            // If a file is uploaded, convert it to base64
+            if (imageFile) {
+                try {
+                    imageUrl = await fileToBase64(imageFile);
+                } catch (error) {
+                    showNotification('Error processing image file');
+                    return;
+                }
+            }
+
+            const newsData = {
+                title: document.getElementById('newsTitle').value,
+                date: document.getElementById('newsDate').value,
+                author: document.getElementById('newsAuthor').value,
+                content: document.getElementById('newsContent').value,
+                image: imageUrl,
+                status: 'Published'
+            };
+
+            if (currentEditId) {
+                dataManager.updateNews(currentEditId, newsData);
+                showNotification('News article updated successfully!');
+            } else {
+                dataManager.addNews(newsData);
+                showNotification('News article published successfully!');
+            }
+
+            renderNews();
+            bumpContentVersion();
+            newsModal.style.display = 'none';
+            this.reset();
+            currentEditId = null;
+            currentEditType = null;
+        });
+
+        // Media Upload Form
+        document.getElementById('mediaForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const mediaFile = document.getElementById('mediaFile').files[0];
+            const mediaTitle = document.getElementById('mediaTitle').value || mediaFile.name;
+
+            if (!mediaFile) {
+                showNotification('Please select a file to upload');
+                return;
+            }
+
+            try {
+                const base64File = await fileToBase64(mediaFile);
+                
+                const mediaData = {
+                    id: Date.now(),
+                    fileName: mediaTitle,
+                    originalName: mediaFile.name,
+                    fileType: mediaFile.type,
+                    fileSize: (mediaFile.size / 1024).toFixed(2) + ' KB',
+                    uploadDate: new Date().toISOString().split('T')[0],
+                    data: base64File
+                };
+
+                // Save to localStorage
+                const media = JSON.parse(localStorage.getItem('media') || '[]');
+                media.push(mediaData);
+                localStorage.setItem('media', JSON.stringify(media));
+
+                renderMedia();
+                showNotification('Media uploaded successfully!');
+                mediaModal.style.display = 'none';
+                this.reset();
+            } catch (error) {
+                showNotification('Error uploading file');
+            }
+        });
+
+        // User Form
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const userData = {
+                id: Date.now(),
+                username: document.getElementById('userName').value,
+                email: document.getElementById('userEmail').value,
+                role: document.getElementById('userRole').value,
+                status: 'Active'
+            };
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            users.push(userData);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            renderUsers();
+            showNotification('User added successfully!');
+            userModal.style.display = 'none';
+            this.reset();
+        });
+
+        // Settings Form
+        document.getElementById('settingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const settings = {
+                siteName: document.getElementById('siteName').value,
+                siteEmail: document.getElementById('siteEmail').value,
+                sitePhone: document.getElementById('sitePhone').value,
+                siteAddress: document.getElementById('siteAddress').value,
+                siteDescription: document.getElementById('siteDescription').value,
+                logo: document.getElementById('logoUrl').value,
+                favicon: document.getElementById('faviconUrl').value,
+                socialFacebook: document.getElementById('socialFacebook').value,
+                socialTwitter: document.getElementById('socialTwitter').value,
+                socialInstagram: document.getElementById('socialInstagram').value
+            };
+
+            localStorage.setItem('settings', JSON.stringify(settings));
+            applyBranding(settings);
+            bumpContentVersion();
+            showNotification('Settings saved successfully!');
+        });
+
+        // Render Media
+        function renderMedia() {
+            const media = JSON.parse(localStorage.getItem('media') || '[]');
+            const tbody = document.getElementById('mediaTableBody');
+            tbody.innerHTML = '';
+
+            if (media.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #666;">No media files uploaded yet</td></tr>';
+                return;
+            }
+
+            media.forEach(item => {
+                const row = document.createElement('tr');
+                const isImage = item.fileType.startsWith('image/');
+                const preview = isImage ? `<img src="${item.data}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">` : '<i class="fas fa-file" style="font-size: 2rem; color: var(--primary);"></i>';
+                
+                row.innerHTML = `
+                    <td>${preview}</td>
+                    <td>${item.fileName}</td>
+                    <td>${item.uploadDate}</td>
+                    <td>${item.fileSize}</td>
+                    <td class="actions">
+                        <button class="action-btn edit-btn" onclick="copyMediaUrl(${item.id})">Copy URL</button>
+                        <button class="action-btn delete-btn" onclick="deleteMedia(${item.id})">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Render Users
+        function renderUsers() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const tbody = document.querySelector('#users tbody');
+            
+            // Keep the default admin and editor rows
+            const defaultRows = tbody.innerHTML;
+            tbody.innerHTML = defaultRows;
+
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.username}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role}</td>
+                    <td><span style="color: var(--accent);">${user.status}</span></td>
+                    <td class="actions">
+                        <button class="action-btn edit-btn">Edit</button>
+                        <button class="action-btn delete-btn" onclick="deleteUser(${user.id})">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Media Functions
+        window.copyMediaUrl = function(id) {
+            const media = JSON.parse(localStorage.getItem('media') || '[]');
+            const item = media.find(m => m.id === id);
+            if (item) {
+                navigator.clipboard.writeText(item.data).then(() => {
+                    showNotification('Media URL copied to clipboard!');
+                }).catch(() => {
+                    showNotification('Failed to copy URL');
+                });
+            }
+        };
+
+        window.deleteMedia = function(id) {
+            if (confirm('Are you sure you want to delete this media file?')) {
+                const media = JSON.parse(localStorage.getItem('media') || '[]');
+                const filtered = media.filter(m => m.id !== id);
+                localStorage.setItem('media', JSON.stringify(filtered));
+                renderMedia();
+                showNotification('Media deleted successfully!');
+            }
+        };
+
+        window.deleteUser = function(id) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const filtered = users.filter(u => u.id !== id);
+                localStorage.setItem('users', JSON.stringify(filtered));
+                renderUsers();
+                showNotification('User deleted successfully!');
+            }
+        };
+
+        // Load saved settings on page load
+        function loadSettings() {
+            const settings = JSON.parse(localStorage.getItem('settings') || '{}');
+            document.getElementById('siteName').value = settings.siteName || '';
+            document.getElementById('siteEmail').value = settings.siteEmail || '';
+            document.getElementById('sitePhone').value = settings.sitePhone || '';
+            document.getElementById('siteAddress').value = settings.siteAddress || '';
+            document.getElementById('siteDescription').value = settings.siteDescription || '';
+            document.getElementById('logoUrl').value = settings.logo || '';
+            document.getElementById('faviconUrl').value = settings.favicon || '';
+            document.getElementById('socialFacebook').value = settings.socialFacebook || '';
+            document.getElementById('socialTwitter').value = settings.socialTwitter || '';
+            document.getElementById('socialInstagram').value = settings.socialInstagram || '';
+
+            applyBranding(settings);
+        }
+
+        // Load Page Content
+        function loadPageContent() {
+            // Load Hero content
+            const heroContent = JSON.parse(localStorage.getItem('heroContent') || '{}');
+            if (Object.keys(heroContent).length > 0) {
+                document.getElementById('heroTitle').value = heroContent.title || '';
+                document.getElementById('heroSubtitle').value = heroContent.subtitle || '';
+                document.getElementById('heroImage').value = heroContent.image || '';
+            }
+
+            // Load About content
+            const aboutContent = JSON.parse(localStorage.getItem('aboutContent') || '{}');
+            if (Object.keys(aboutContent).length > 0) {
+                document.getElementById('aboutMission').value = aboutContent.mission || '';
+                document.getElementById('aboutVision').value = aboutContent.vision || '';
+                document.getElementById('aboutValues').value = aboutContent.values || '';
+                document.getElementById('aboutImage').value = aboutContent.image || '';
+            }
+
+            // Load Footer content
+            const footerContent = JSON.parse(localStorage.getItem('footerContent') || '{}');
+            if (Object.keys(footerContent).length > 0) {
+                document.getElementById('footerDescription').value = footerContent.description || '';
+            }
+
+            // Load Quick Links pages content into the form
+            const quickLinksPages = JSON.parse(localStorage.getItem('quickLinksPages') || '{}');
+            if (quickLinksPages.academicCalendar) {
+                document.getElementById('qlAcademicCalendar').value = quickLinksPages.academicCalendar.content || '';
+            }
+            if (quickLinksPages.studentPortal) {
+                document.getElementById('qlStudentPortal').value = quickLinksPages.studentPortal.content || '';
+            }
+            if (quickLinksPages.facultyDirectory) {
+                document.getElementById('qlFacultyDirectory').value = quickLinksPages.facultyDirectory.content || '';
+            }
+            if (quickLinksPages.courseCatalog) {
+                document.getElementById('qlCourseCatalog').value = quickLinksPages.courseCatalog.content || '';
+            }
+            if (quickLinksPages.careerServices) {
+                document.getElementById('qlCareerServices').value = quickLinksPages.careerServices.content || '';
+            }
+            if (quickLinksPages.campusMap) {
+                document.getElementById('qlCampusMap').value = quickLinksPages.campusMap.content || '';
+            }
+        }
+
+        // Hero Form Submission
+        document.getElementById('heroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const heroContent = {
+                title: document.getElementById('heroTitle').value,
+                subtitle: document.getElementById('heroSubtitle').value,
+                image: document.getElementById('heroImage').value
+            };
+
+            localStorage.setItem('heroContent', JSON.stringify(heroContent));
+            showNotification('Hero section saved successfully!');
+            bumpContentVersion();
+        });
+
+        // About Form Submission
+        document.getElementById('aboutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const aboutContent = {
+                mission: document.getElementById('aboutMission').value,
+                vision: document.getElementById('aboutVision').value,
+                values: document.getElementById('aboutValues').value,
+                image: document.getElementById('aboutImage').value
+            };
+
+            localStorage.setItem('aboutContent', JSON.stringify(aboutContent));
+            showNotification('About section saved successfully!');
+            bumpContentVersion();
+        });
+
+        // Footer Form Submission
+        document.getElementById('footerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const footerContent = {
+                description: document.getElementById('footerDescription').value
+            };
+
+            localStorage.setItem('footerContent', JSON.stringify(footerContent));
+            showNotification('Footer content saved successfully!');
+            bumpContentVersion();
+        });
+
+        // Quick Links Pages Form Submission
+        document.getElementById('quickLinksForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const quickLinksPages = {
+                academicCalendar: {
+                    title: 'Academic Calendar',
+                    content: document.getElementById('qlAcademicCalendar').value
+                },
+                studentPortal: {
+                    title: 'Student Portal',
+                    content: document.getElementById('qlStudentPortal').value
+                },
+                facultyDirectory: {
+                    title: 'Faculty Directory',
+                    content: document.getElementById('qlFacultyDirectory').value
+                },
+                courseCatalog: {
+                    title: 'Course Catalog',
+                    content: document.getElementById('qlCourseCatalog').value
+                },
+                careerServices: {
+                    title: 'Career Services',
+                    content: document.getElementById('qlCareerServices').value
+                },
+                campusMap: {
+                    title: 'Campus Map',
+                    content: document.getElementById('qlCampusMap').value
+                }
+            };
+
+            localStorage.setItem('quickLinksPages', JSON.stringify(quickLinksPages));
+            showNotification('Quick Links pages saved successfully!');
+            bumpContentVersion();
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderEvents();
+            renderNews();
+            renderMedia();
+            renderUsers();
+            loadSettings();
+            loadPageContent();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Catalog - Nelson Mandela Community College</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            color: #212529;
+        }
+        .page-wrapper {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #1a4b8c;
+            margin-bottom: 1rem;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #1a4b8c;
+            text-decoration: none;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .back-link i {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <a href="index.html#news" class="back-link"><i class="fas fa-arrow-left"></i> Back to Website</a>
+        <h1 id="pageTitle">Course Catalog</h1>
+        <div id="pageContent">
+            <p>Overview of courses and programs offered.</p>
+        </div>
+    </div>
+
+    <script>
+        function loadQuickLinkPage(key, defaultTitle, defaultContent) {
+            const data = JSON.parse(localStorage.getItem('quickLinksPages') || '{}');
+            const page = data[key] || {};
+
+            const titleEl = document.getElementById('pageTitle');
+            const contentEl = document.getElementById('pageContent');
+
+            titleEl.textContent = page.title || defaultTitle;
+            contentEl.textContent = '';
+
+            const text = page.content || defaultContent;
+            const paragraphs = text.split(/\n{2,}/);
+            paragraphs.forEach(p => {
+                const pe = document.createElement('p');
+                pe.textContent = p.trim();
+                contentEl.appendChild(pe);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadQuickLinkPage(
+                'courseCatalog',
+                'Course Catalog',
+                'Overview of courses and programs offered.'
+            );
+        });
+    </script>
+</body>
+</html>
+
+
